@@ -9,15 +9,3 @@
 ### Extras
 
 You may wish to install [`git` for Windows](https://git-scm.com/download/win) as well; this provides `git-bash` and some other UNIX-y utilities.
-
-## Embedded Rust (`tm4c`)
-
-TI ICDI?
-openocd
-lm4flash?
-
-gdb setup?
-
-## Web (`web-tui`, wasm)
-
-TODO
