@@ -1,2 +1,5 @@
 Developer Environment Setup:
-* [[Developer Environment]]
+* [General Setup]()
+* [[Windows Setup]]
+* [[macOS Setup]]
+* [[Linux Setup]]
