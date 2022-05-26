@@ -39,6 +39,8 @@ TODO: core, tm4c, assembler
 
 In general this requires:
   - `openocd`
+    + Windows: available [here](https://gnutoolchains.com/arm-eabi/openocd/)
+      * note: you may need to grab [7-zip](https://www.7-zip.org/) to extract this file 
 
 `lm4flash`?
 
