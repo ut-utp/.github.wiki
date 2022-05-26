@@ -25,16 +25,22 @@ Once you have a working Rust installation you can install these with `cargo inst
 
 If you're using [`nix`](https://nixos.org/) on macOS or Linux, simply run `nix develop` (or use [`nix-direnv`](https://github.com/nix-community/nix-direnv)). All our repos have [nix flakes](https://nixos.wiki/wiki/Flakes) with [shells](https://nixos.wiki/wiki/Development_environment_with_nix-shell) with all the dependencies you need provided for you.
 
+TODO: core, tm4c, assembler
+
 ## IDE Setup
 
 Rust has [broad support](https://areweideyet.com/) amongst the popular text editors and IDEs.
 
 If you don't already have a favorite, we recommend using [VSCode](https://code.visualstudio.com/) with [`rust-analyzer`](https://rust-analyzer.github.io/manual.html#installation). All our repos have VSCode workspaces that include lists of helpful extensions and other useful repo-specific tooling.
 
+TODO: core, tm4c, assembler
+
 ## Embedded Development Setup
 
 In general this requires:
   - `openocd`
+
+`lm4flash`?
 
 Recommend:
   - `gdb`
