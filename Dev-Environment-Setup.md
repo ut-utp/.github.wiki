@@ -24,6 +24,18 @@ Once you have a working Rust installation you can install these with `cargo inst
 
 If you're using [`nix`](https://nixos.org/) on macOS or Linux, simply run `nix develop` (or use [`nix-direnv`](https://github.com/nix-community/nix-direnv)). All our repos have [nix flakes](https://nixos.wiki/wiki/Flakes) with [shells](https://nixos.wiki/wiki/Development_environment_with_nix-shell) with all the dependencies you need provided for you.
 
+To set up `nix` (for use with VSCode):
+  - [install Nix](https://nixos.org/download.html)
+  - [install `nix-direnv`](https://github.com/nix-community/nix-direnv#installation)
+    * i.e. run `nix-env -f '<nixpkgs>' -iA nix-direnv`
+    * and add `source $HOME/.nix-profile/share/nix-direnv/direnvrc` to `$HOME/.direnvrc`
+  - [install VSCode](https://code.visualstudio.com/)
+  - [install the VSCode direnv extension](https://marketplace.visualstudio.com/items?itemName=mkhl.direnv)
+
+Then, for any UTP repo, open the [`.code-workspace` file](https://github.com/ut-utp/tui/blob/main/.vscode/workspace.code-workspace) in VSCode and follow the prompts to install the recommended extensions.
+
+`direnv` should prompt you to "allow" the `.envrc` in the repo and once you do it will prompt you to reload your extensions. Once you do so you should have a fully functional development environment for the repo.
+
 TODO: core, assembler
 
 ## IDE Setup
