@@ -81,6 +81,12 @@ You may also want to configure a [udev rule](https://wiki.debian.org/udev) (Linu
   - this will allow you to interact with the board (i.e. `screen`, `openocd`) without needing to run as root
   - [here](https://github.com/rrbutani/tm4c-llvm-toolchain/blob/bb36dba9d52a9b51350ff8c035fdc91e87cc8b90/misc/99-tiva-launchpad.rules) is a known good udev rule; install like [this](https://github.com/ut-ras/RASWare#add-the-lm4f-rule-to-udev)
 
+#### `lm4flash`
+
+If you're just looking to flash binaries onto your TM4C you can use [`lm4flash`](https://github.com/utzig/lm4tools) instead of OpenOCD.
+
+
+
 ## Rust WASM Development Setup
 
 Need: node, wasm-pack, ...
