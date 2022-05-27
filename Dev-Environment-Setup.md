@@ -10,7 +10,7 @@ First, install a Rust toolchain:
   - [MacOS](macOS-Dev-Env-Setup)
   - [Linux](Linux-Dev-Env-Setup)
 
-This should be all you need to do to be able to build [`ut-utp/core`] and [`ut-utp/tui`].
+This should be all you need to do to be able to build [`ut-utp/core`](github.com/ut-utp/core) and [`ut-utp/tui`](github.com/ut-utp/tui).
 
 ### Recommended Extras:
 
