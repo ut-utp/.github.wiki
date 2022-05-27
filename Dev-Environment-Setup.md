@@ -16,7 +16,6 @@ This should be all you need to do to be able to build [`ut-utp/core`](github.com
 
   - [`cargo-expand`](https://lib.rs/crates/cargo-expand)
     + [`core`](github.com/ut-utp/core) uses macros quite heavily, this tool lets you see what they expand into
-  - [`cargo-edit`](https://lib.rs/crates/cargo-edit)
   - [`cargo-update`](https://lib.rs/crates/cargo-update)
 
 Once you have a working Rust installation you can install these with `cargo install ...` (i.e. `cargo install cargo-expand`).
@@ -37,32 +36,56 @@ TODO: core, assembler
 
 ## Embedded Development Setup
 
+> We _strongly_ recommend [using `nix`](#using-nix) + [VSCode](#ide-setup) if you are on macOS or Linux; it will handle managing all of these tools for you.
+
 In general this requires:
-  - `openocd`
+  - [`openocd`](https://openocd.org/pages/about.html)
     + Windows: available [here](https://gnutoolchains.com/arm-eabi/openocd/)
-      * note: you may need to grab [7-zip](https://www.7-zip.org/) to extract this file 
+      * note: you may need to grab [7-zip](https://www.7-zip.org/) to extract this file
+      * add the `bin` directory to your `PATH` ([this guide](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/) may be helpful)
+    + macOS: outside of [using `nix`](#using-nix), [`brew`](https://brew.sh/) is probably the best way to install `openocd` on macOS
+      * [this](https://formulae.brew.sh/formula/open-ocd) is the package; `brew install open-ocd` will install it
+    + Linux: installation will vary with your distribution
+      * your distribution's package manager likely has `openocd` (i.e. `apt install openocd`)
+      * if not, the OpenOCD website [has some suggestions](https://openocd.org/pages/getting-openocd.html)
 
-`lm4flash`?
+If you wish to use a debugger as part of development, you'll also need:
+  - [`gdb`](https://sourceware.org/gdb/)
+    + Windows: source available [here](https://sourceware.org/gdb/download/)
+      * alternatively binaries are available [here](https://github.com/adamrehn/gdb-multiarch-windows/releases) (unofficial releases)
+    + macOS: [`brew install gdb`](https://formulae.brew.sh/formula/gdb) is probably your best bet
+    + Linux: check your distro's package manager first (i.e. `apt install gdb` or `apt install gdb-multiarch`)
+  - the [LLVM binutils](https://llvm.org/docs/CommandGuide/#gnu-binutils-replacements):
+    + VSCode's [Cortex Debug extension](https://marketplace.visualstudio.com/items?itemName=marus25.cortex-debug) uses this; feel free to skip installing this if you're not using that extension
+    + Windows: 
+    + macOS: [`brew install llvm`](https://formulae.brew.sh/formula/llvm#default)
+    + Linux: varies per distro (i.e. [`apt install llvm-13-tools`](https://packages.ubuntu.com/search?keywords=llvm&searchon=names&suite=jammy&section=all))
+      * see [this page](https://releases.llvm.org/download.html) for alternate ways to get and install a release
 
-Recommend:
-  - `gdb`
-  - `gdb-dashboard`
-  - `cargo-binutils`
-  - `cargo-bloat`
+Recommended, but not required:
+  - [`gdb-tools`](https://github.com/vuvova/gdb-tools/)
+  - [`gdb-dashboard`](https://github.com/cyrus-and/gdb-dashboard)
+  - [`screen`](https://linux.die.net/man/1/screen)
+    + the UTP projects use serial to transport binary data but for experiments where you want to log things, having a [serial monitor](https://learn.adafruit.com/adafruit-arduino-lesson-5-the-serial-monitor) can be handy
+  - [`cargo-binutils`](https://lib.rs/crates/cargo-binutils)
+    + handy for analyzing the final binary
+  - [`cargo-bloat`](https://lib.rs/crates/cargo-bloat)
+    + useful for keeping binary size in check
 
 ### For the TM4C
 
-On Windows: TI ICDI drivers
+For the TM4C specifically, you'll also need:
+  - [TI ICDI drivers](https://www.ti.com/tool/STELLARIS_ICDI_DRIVERS) (only needed on Windows)
 
-TODO
-
-TODO: rust-toolchain.toml so that the toolchain target gets fetched for you, etc.
+You may also want to configure a [udev rule](https://wiki.debian.org/udev) (Linux only):
+  - this will allow you to interact with the board (i.e. `screen`, `openocd`) without needing to run as root
+  - [here](https://github.com/rrbutani/tm4c-llvm-toolchain/blob/bb36dba9d52a9b51350ff8c035fdc91e87cc8b90/misc/99-tiva-launchpad.rules) is a known good udev rule; install like [this](https://github.com/ut-ras/RASWare#add-the-lm4f-rule-to-udev)
 
 ## Rust WASM Development Setup
 
 Need: node, wasm-pack, ...
 
 Recommend:
-  - 
+  - [`twiggy`](https://lib.rs/crates/twiggy)
 
 TODO
