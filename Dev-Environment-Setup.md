@@ -25,7 +25,7 @@ Once you have a working Rust installation you can install these with `cargo inst
 
 If you're using [`nix`](https://nixos.org/) on macOS or Linux, simply run `nix develop` (or use [`nix-direnv`](https://github.com/nix-community/nix-direnv)). All our repos have [nix flakes](https://nixos.wiki/wiki/Flakes) with [shells](https://nixos.wiki/wiki/Development_environment_with_nix-shell) with all the dependencies you need provided for you.
 
-TODO: core, tm4c, assembler
+TODO: core, assembler
 
 ## IDE Setup
 
