@@ -33,7 +33,7 @@ Rust has [broad support](https://areweideyet.com/) amongst the popular text edit
 
 If you don't already have a favorite, we recommend using [VSCode](https://code.visualstudio.com/) with [`rust-analyzer`](https://rust-analyzer.github.io/manual.html#installation). All our repos have VSCode workspaces that include lists of helpful extensions and other useful repo-specific tooling.
 
-TODO: core, tm4c, assembler
+TODO: core, assembler
 
 ## Embedded Development Setup
 
