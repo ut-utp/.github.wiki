@@ -28,6 +28,8 @@ To set up `nix` (for use with VSCode):
   - [install Nix](https://nixos.org/download.html)
   - [enable Flakes](https://nixos.wiki/wiki/Flakes)
     * add `experimental-features = nix-command flakes` to `~/.config/nix/nix.conf`
+  - install `direnv`:
+    * i.e. run `nix-env -f '<nixpkgs>' -iA direnv'
   - [install `nix-direnv`](https://github.com/nix-community/nix-direnv#installation)
     * i.e. run `nix-env -f '<nixpkgs>' -iA nix-direnv`
     * and add `source $HOME/.nix-profile/share/nix-direnv/direnvrc` to `$HOME/.direnvrc`
