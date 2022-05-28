@@ -97,7 +97,18 @@ You may also want to configure a [udev rule](https://wiki.debian.org/udev) (Linu
 
 If you're just looking to flash binaries onto your TM4C you can use [`lm4flash`](https://github.com/utzig/lm4tools) instead of OpenOCD.
 
+TODO: upload binaries here, link to the nixpkg [once it's up](https://github.com/NixOS/nixpkgs/pull/175052)
 
+For Windows:
+  - here's an [x86_64 binary](TODO)
+For macOS:
+  - here's a [universal binary](TODO)
+  - alternatively you can [install it with `brew`](https://formulae.brew.sh/formula/lm4tools) (`brew install lm4tools`)
+  - or [with `nix`](TODO): `nix-shell -p lm4tools`
+For Linux:
+  - here's an [x86_64 binary](TODO) and an [arm64 binary](TODO)
+  - alternatively you can install it from [your distro's package manager](https://launchpad.net/ubuntu/+source/lm4tools) (i.e. `apt install lm4tools`)
+  - or [with `nix`](TODO): `nix-shell -p lm4tools`
 
 ## Rust WASM Development Setup
 
