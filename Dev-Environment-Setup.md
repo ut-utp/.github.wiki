@@ -33,10 +33,11 @@ To set up `nix` (for use with VSCode):
   - [install `nix-direnv`](https://github.com/nix-community/nix-direnv#installation)
     * i.e. run `nix-env -f '<nixpkgs>' -iA nix-direnv`
     * and add `source $HOME/.nix-profile/share/nix-direnv/direnvrc` to `$HOME/.direnvrc`
+    * then, reopen your terminal
   - [install VSCode](https://code.visualstudio.com/)
   - [install the VSCode direnv extension](https://marketplace.visualstudio.com/items?itemName=mkhl.direnv)
 
-Then, for any UTP repo, open the [`.code-workspace` file](https://github.com/ut-utp/tui/blob/main/.vscode/workspace.code-workspace) in VSCode and follow the prompts to install the recommended extensions.
+Then, for any UTP repo, open the [`.code-workspace` file](https://github.com/ut-utp/tui/blob/main/.vscode/workspace.code-workspace) in VSCode and follow the prompts to install the recommended extensions. (TODO: you can open from the terminal with, for example, `code .vscode/tm4c.code-workspace`)
 
 `direnv` should prompt you to "allow" the `.envrc` in the repo and once you do it will prompt you to reload your extensions. Once you do so you should have a fully functional development environment for the repo.
 
