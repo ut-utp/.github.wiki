@@ -112,7 +112,7 @@ For the TM4C specifically, you'll also need:
   - [TI ICDI drivers](https://www.ti.com/tool/STELLARIS_ICDI_DRIVERS) (only needed on Windows)
 
 You may also want to configure a [udev rule](https://wiki.debian.org/udev) (Linux only):
-  - this will allow you to interact with the board (i.e. `screen`, `openocd`) without needing to run as root
+  - this will allow you to interact with the board (i.e. `screen`, the UTP TUI) without needing to run as root
   - [here](https://github.com/rrbutani/tm4c-llvm-toolchain/blob/bb36dba9d52a9b51350ff8c035fdc91e87cc8b90/misc/99-tiva-launchpad.rules) is a known good udev rule; install like [this](https://github.com/ut-ras/RASWare#add-the-lm4f-rule-to-udev)
 
 #### `lm4flash`
