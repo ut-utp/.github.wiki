@@ -59,37 +59,48 @@ TODO: core, assembler
 
 ## Embedded Development Setup
 
+If you wish to debug embedded programs, you'll need to install some extra tools.
+
 > We _strongly_ recommend [using `nix`](#using-nix) + [VSCode](#ide-setup) if you are on macOS or Linux; it will handle managing all of these tools for you.
 
-In general this requires:
+In general this requires some common packages as well as board specific tools (i.e. the TI ICDI drivers for the TM4C).
+
+The common packages are:
   - [`openocd`](https://openocd.org/pages/about.html)
     + Windows: available [here](https://gnutoolchains.com/arm-eabi/openocd/)
       * note: you may need to grab [7-zip](https://www.7-zip.org/) to extract this file
       * add the `bin` directory to your `PATH` ([this guide](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/) may be helpful)
     + macOS: outside of [using `nix`](#using-nix), [`brew`](https://brew.sh/) is probably the best way to install `openocd` on macOS
-      * [this](https://formulae.brew.sh/formula/open-ocd) is the package; `brew install open-ocd` will install it
+      * first [install brew](https://brew.sh/) if you haven't already 
+      * then, [this](https://formulae.brew.sh/formula/open-ocd) is the package; running `brew install open-ocd` will install it
     + Linux: installation will vary with your distribution
       * your distribution's package manager likely has `openocd` (i.e. `apt install openocd`)
       * if not, the OpenOCD website [has some suggestions](https://openocd.org/pages/getting-openocd.html)
-
-If you wish to use a debugger as part of development, you'll also need:
   - [`gdb`](https://sourceware.org/gdb/)
-    + Windows: source available [here](https://sourceware.org/gdb/download/)
-      * alternatively binaries are available [here](https://github.com/adamrehn/gdb-multiarch-windows/releases) (unofficial releases)
-    + macOS: [`brew install gdb`](https://formulae.brew.sh/formula/gdb) is probably your best bet
-    + Linux: check your distro's package manager first (i.e. `apt install gdb` or `apt install gdb-multiarch`)
-  - the [LLVM binutils](https://llvm.org/docs/CommandGuide/#gnu-binutils-replacements):
+    + Windows: unofficial binaries are available [here](https://github.com/adamrehn/gdb-multiarch-windows/releases)
+      * be sure to add the extracted gdb folder to your `PATH`
+      * alternatively, the source is available [here](https://sourceware.org/gdb/download/) if you'd rather build it yourself
+    + macOS: once again, brew is likely your best option
+      * once you [install `brew`](https://brew.sh): run [`brew install gdb`](https://formulae.brew.sh/formula/gdb)
+      * **Note:** Apple Silicon users will need to install the `x86_64` version of this package since the `gdb` package [does not run on aarch64 yet](https://formulae.brew.sh/formula/gdb)
+        - To do so, first follow [these instructions](https://medium.com/mkdir-awesome/how-to-install-x86-64-homebrew-packages-on-apple-m1-macbook-54ba295230f) to set up `brew` for `x86_64` installation
+        - Then run `arch -x86_64 /usr/local/homebrew/bin/brew install gdb`
+        - Alternatively, [use `nix`](#using-nix); it handles all of this for you 
+    + Linux: check your distro's package manager first (i.e. `apt install gdb-multiarch`)
+      * **Note:** our repos are configured to expect `gdb-multiarch` to be present in `$PATH`, if your repo only offers a `gdb` binary with ARM support you'll need to use `update-alternatives` or a symlink to expose `gdb-multiarch` 
+  - (optional) the [LLVM binutils](https://llvm.org/docs/CommandGuide/#gnu-binutils-replacements):
     + VSCode's [Cortex Debug extension](https://marketplace.visualstudio.com/items?itemName=marus25.cortex-debug) uses this; feel free to skip installing this if you're not using that extension
     + Windows: 
     + macOS: [`brew install llvm`](https://formulae.brew.sh/formula/llvm#default)
     + Linux: varies per distro (i.e. [`apt install llvm-13-tools`](https://packages.ubuntu.com/search?keywords=llvm&searchon=names&suite=jammy&section=all))
+      * be sure to use `update-alternatives` or your distro's equivalent to get `llvm-objdump` and `llvm-nm` aliases (if, for example, you package exposes versioned binary names like `llvm-13-nm`).
       * see [this page](https://releases.llvm.org/download.html) for alternate ways to get and install a release
 
 Recommended, but not required:
   - [`gdb-tools`](https://github.com/vuvova/gdb-tools/)
   - [`gdb-dashboard`](https://github.com/cyrus-and/gdb-dashboard)
   - [`screen`](https://linux.die.net/man/1/screen)
-    + the UTP projects use serial to transport binary data but for experiments where you want to log things, having a [serial monitor](https://learn.adafruit.com/adafruit-arduino-lesson-5-the-serial-monitor) can be handy
+    + the UTP projects do _not_ use serial to transport human readable data but for experiments where you want to log things, having a [serial monitor](https://learn.adafruit.com/adafruit-arduino-lesson-5-the-serial-monitor) can be handy
   - [`cargo-binutils`](https://lib.rs/crates/cargo-binutils)
     + handy for analyzing the final binary
   - [`cargo-bloat`](https://lib.rs/crates/cargo-bloat)
