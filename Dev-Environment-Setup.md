@@ -26,18 +26,24 @@ If you're using [`nix`](https://nixos.org/) on macOS or Linux, simply run `nix d
 
 To set up `nix` (for use with VSCode):
   - [install Nix](https://nixos.org/download.html)
+    * be sure to pick the "multi-user installation"
   - [enable Flakes](https://nixos.wiki/wiki/Flakes)
     * add `experimental-features = nix-command flakes` to `~/.config/nix/nix.conf`
+      + i.e. run `mkdir -p ~/.config/nix/; echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf`
   - install `direnv`:
     * i.e. run `nix-env -f '<nixpkgs>' -iA direnv`
+    * [add the direnv shell hook](https://direnv.net/docs/hook.html)
   - [install `nix-direnv`](https://github.com/nix-community/nix-direnv#installation)
-    * i.e. run `nix-env -f '<nixpkgs>' -iA nix-direnv`
+    * run `nix-env -f '<nixpkgs>' -iA nix-direnv`
     * and add `source $HOME/.nix-profile/share/nix-direnv/direnvrc` to `$HOME/.direnvrc`
-    * then, reopen your terminal
+      + i.e. run `echo 'source $HOME/.nix-profile/share/nix-direnv/direnvrc' >> ~/.direnvrc`
+  - restart your terminal to load `nix`
+    * depending on your setup you may need to run log out and log in again for all processes (like VSCode) to see things in your Nix profile
+    * if you're not sure how applications pick up environment variables on your system, logging out and logging in again is the best option
   - [install VSCode](https://code.visualstudio.com/)
   - [install the VSCode direnv extension](https://marketplace.visualstudio.com/items?itemName=mkhl.direnv)
 
-Then, for any UTP repo, open the [`.code-workspace` file](https://github.com/ut-utp/tui/blob/main/.vscode/workspace.code-workspace) in VSCode and follow the prompts to install the recommended extensions. (TODO: you can open from the terminal with, for example, `code .vscode/tm4c.code-workspace`)
+Then, for any UTP repo, open the `.code-workspace` file (for example, [`.vscode/tm4c.code-workspace](https://github.com/ut-utp/tui/blob/main/.vscode/workspace.code-workspace) for the `utp/tm4c` repo) in VSCode and follow the prompts to install the recommended extensions.
 
 `direnv` should prompt you to "allow" the `.envrc` in the repo and once you do it will prompt you to reload your extensions. Once you do so you should have a fully functional development environment for the repo.
 
