@@ -9,7 +9,7 @@
 
   overlays = if lm4toolsPkg != null then
     [(final: prev: {
-      lm4tools = final.callPackage lm4toolsPkg { testers = {}; buildLmicdiusb = false; };
+      lm4tools = final.callPackage lm4toolsPkg { testers = {}; };
 
       libusb1 = prev.libusb1.overrideAttrs (old: {
         # Not providing the deps dir breaks the build on Windows.
@@ -120,7 +120,6 @@
       copy ${win-amd64} lm4flash.exe .exe
       copy ${linux-amd64} lm4flash-linux-amd64
       copy ${linux-arm64} lm4flash-linux-arm64
-
       copy ${macOSUniversal} lm4flash-macos
     '';
   };
