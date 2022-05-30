@@ -123,10 +123,12 @@ TODO: link to the nixpkg [once it's up](https://github.com/NixOS/nixpkgs/pull/17
 
 For Windows:
   - here's an [x86_64 binary](https://github.com/ut-utp/.github/wiki/assets/binaries/windows/lm4flash.exe)
+
 For macOS:
   - here's a [universal binary](https://github.com/ut-utp/.github/wiki/assets/binaries/macos/lm4flash)
   - alternatively you can [install it with `brew`](https://formulae.brew.sh/formula/lm4tools) (`brew install lm4tools`)
   - or [with `nix`](TODO): `nix-shell -p lm4tools`
+
 For Linux:
   - here's an [x86_64 binary](https://github.com/ut-utp/.github/wiki/assets/binaries/linux-amd64/lm4flash) and an [arm64 binary](https://github.com/ut-utp/.github/wiki/assets/binaries/linux-arm64/lm4flash)
   - alternatively you can install it from [your distro's package manager](https://launchpad.net/ubuntu/+source/lm4tools) (i.e. `apt install lm4tools`)
