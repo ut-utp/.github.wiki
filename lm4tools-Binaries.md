@@ -9,7 +9,7 @@
 
   overlays = if lm4toolsPkg != null then
     [(final: prev: {
-      lm4tools = final.callPackage lm4toolsPkg { testers = {}; };
+      lm4tools = final.callPackage lm4toolsPkg { testers = {}; buildLmicdiusb = false; };
 
       libusb1 = prev.libusb1.overrideAttrs (old: {
         # Not providing the deps dir breaks the build on Windows.
@@ -22,7 +22,7 @@
   getLm4toolsForCrossSys =
     { crossSys ? null
     , system ? altSystem
-    , extraArgs ? {}
+    , extraArgs ? _: {}
     }:
     let
       sys = if system != null
@@ -33,9 +33,8 @@
         then { crossSystem = np.lib.systems.examples.${crossSys} // { isStatic = true; }; }
         else { };
 
-      nixpkgs = import nixpkgsSrc ({
-        inherit overlays;
-      } // sys // cross // extraArgs);
+      args = { inherit overlays; } // sys // cross;
+      nixpkgs = import nixpkgsSrc (args // (extraArgs args));
     in
       nixpkgs.lm4tools
     ;
@@ -66,13 +65,29 @@
   nativeBinaries = builtins.mapAttrs (
     _: sysName: getLm4toolsForCrossSys {
       system = sysName;
-      extraArgs = {
+      extraArgs = args: {
         # Because Darwin does not support cross-compiling, the `pkgsStatic` package set
         # does not apply `makeStatic` to the stdenv on darwin:
         # https://github.com/NixOS/nixpkgs/blob/200175a7011c0602c0a8e6d4c6583d9d577a03d1/pkgs/top-level/stage.nix#L256
         #
-        # So, we apply it manually:
-        config.replaceStdenv = { pkgs }: pkgs.stdenvAdapters.makeStatic pkgs.stdenv;
+        # So, we apply it manually.
+        #
+        # !!! compiling all of the macOS stdenv with `makeStatic` breaks things, so:
+        # instead we simply just make `libusb1` and `lm4tools`'s stdenv static.
+        # config.replaceStdenv = { pkgs }: pkgs.stdenvAdapters.makeStatic pkgs.stdenv;
+        overlays = args.overlays ++ [
+          (f: p: let
+            makePkgStdEnvStatic = pkgName:
+              let
+                base = p.${pkgName};
+              in {
+                ${pkgName} = base.override { stdenv = f.stdenvAdapters.makeStatic p.stdenv; };
+              };
+          in
+            (makePkgStdEnvStatic "lm4tools") //
+            (makePkgStdEnvStatic "libusb1")
+          )
+        ];
       };
     }
   ) nativeSystems;
