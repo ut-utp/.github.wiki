@@ -1,3 +1,14 @@
+## Binaries
+
+ - [windows]() (x86, 64-bit)
+ - linux (x86, 64-bit)
+ - linux (arm, 64-bit)
+ - macOS (arm + x86, universal binary)
+
+(built on macOS arm64 using the nix expression below)
+
+## Nix Expression
+
 ```nix
 { altSystem ? null
 # Until https://github.com/NixOS/nixpkgs/pull/175052 gets merged:
