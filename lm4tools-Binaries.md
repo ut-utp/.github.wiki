@@ -1,9 +1,9 @@
 ## Binaries
 
- - [windows]() (x86, 64-bit)
- - linux (x86, 64-bit)
- - linux (arm, 64-bit)
- - macOS (arm + x86, universal binary)
+ - [windows](https://github.com/ut-utp/.github/wiki/assets/binaries/windows/lm4flash.exe) (x86, 64-bit)
+ - [linux](https://github.com/ut-utp/.github/wiki/assets/binaries/linux-amd64/lm4flash) (x86, 64-bit)
+ - [linux](https://github.com/ut-utp/.github/wiki/assets/binaries/linux-arm64/lm4flash) (arm, 64-bit)
+ - [macOS](https://github.com/ut-utp/.github/wiki/assets/binaries/macOS/lm4flash) (arm + x86, universal binary)
 
 (built on macOS arm64 using the nix expression below)
 
