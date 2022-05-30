@@ -5,4 +5,4 @@
 * [Linux Setup](Linux-Dev-Env-Setup)
 
 #### Misc:
-* [lm4tools Binaries](https://github.com/ut-utp/.github/wiki/lm4tools-Binaries)
+* [lm4flash Binaries](https://github.com/ut-utp/.github/wiki/lm4tools-Binaries)
