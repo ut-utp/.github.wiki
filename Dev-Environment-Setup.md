@@ -110,6 +110,7 @@ Recommended, but not required:
 
 For the TM4C specifically, you'll also need:
   - [TI ICDI drivers](https://www.ti.com/tool/STELLARIS_ICDI_DRIVERS) (only needed on Windows)
+    + Download [here](https://www.ti.com/litv/zip/spmc016a); detailed installation instruction [here](https://www.ti.com/lit/ml/spmu287c/spmu287c.pdf)
 
 ##### `udev` rule
 
