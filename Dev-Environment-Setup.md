@@ -111,9 +111,43 @@ Recommended, but not required:
 For the TM4C specifically, you'll also need:
   - [TI ICDI drivers](https://www.ti.com/tool/STELLARIS_ICDI_DRIVERS) (only needed on Windows)
 
-You may also want to configure a [udev rule](https://wiki.debian.org/udev) (Linux only):
-  - this will allow you to interact with the board (i.e. `screen`, the UTP TUI) without needing to run as root
-  - [here](https://github.com/rrbutani/tm4c-llvm-toolchain/blob/bb36dba9d52a9b51350ff8c035fdc91e87cc8b90/misc/99-tiva-launchpad.rules) is a known good udev rule; install like [this](https://github.com/ut-ras/RASWare#add-the-lm4f-rule-to-udev)
+##### `udev` rule
+
+You may also want to configure a [udev rule](https://wiki.debian.org/udev) (Linux only). This will allow you to interact with the board (i.e. `screen`, the UTP TUI) without needing to run as root.
+
+To install:
+  - on NixOS:
+    + add this:
+      ```nix
+      services.udev.extraRules = ''
+        # We can only alias, not rename, so: we change the permissions of `ttyACM0` too.  
+        KERNEL=="ttyACM0", MODE:="0666"
+        # TI Stellaris Launchpad
+        SUBSYSTEM=="usb", ATTR{idVendor}=="1cbe", ATTR{idProduct}=="00fd", GROUP:="plugdev", MODE:="0666", SYMLINK+="tm4c"
+      '';
+      ```
+      to your `configuration.nix`
+    + run `sudo nixos-rebuild switch`
+  - on other Linux distros:
+    + put the above (or a different udev rule like [this one](https://github.com/rrbutani/tm4c-llvm-toolchain/blob/bb36dba9d52a9b51350ff8c035fdc91e87cc8b90/misc/99-tiva-launchpad.rules)) in `/etc/udev/rules.d`
+    + i.e. run something like:
+      ```bash
+      echo 'KERNEL=="ttyACM0", MODE:="0666"' | sudo tee /etc/udev/rules.d/99-tiva-launchpad.rules
+      echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="1cbe", ATTR{idProduct}=="00fd", GROUP:="plugdev", MODE:="0666", SYMLINK+="tm4c"' | sudo tee -a /etc/udev/rules.d/99-tiva-launchpad.rules
+      ```
+
+Finally:
+  - run:
+    ```bash
+    sudo udevadm control --reload
+    sudo udevadm trigger
+    ```
+    so that the new udev rule will take effect
+  - with your board plugged in, run:
+    ```
+    ls -l /dev/tm4c
+    ```
+    to verify that you now have permission to access your board
 
 #### `lm4flash`
 
